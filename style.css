@@ -1,0 +1,112 @@
+:root{
+  --bg: #cfeffc;
+  --panel: #ffffffee;
+  --accent: #0b6b9a;
+  --muted: #7b8b95;
+  --glass: rgba(255,255,255,0.75);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+body{
+  background: radial-gradient(ellipse at 10% 10%, rgba(255,255,255,0.35), transparent 10%), linear-gradient(180deg,#9fd7ff 0%, #e6fbff 100%);
+  display:flex;align-items:center;justify-content:center;padding:20px;color:#073642
+}
+
+.app{
+  width:980px;max-width:100%;background:var(--panel);box-shadow:0 12px 40px rgba(2,30,50,.12);border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.6)
+}
+
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:linear-gradient(90deg, rgba(11,107,154,0.06), rgba(11,107,154,0.02));border-bottom:1px solid rgba(11,107,154,0.04)}
+header h1{margin:0;font-size:18px;color:#034a63}
+header #coins b{font-weight:700}
+
+.main{display:grid;grid-template-columns:320px 1fr;gap:14px;padding:18px}
+.panel{background:white;border-radius:10px;padding:12px;box-shadow:inset 0 1px 0 rgba(0,0,0,.03)}
+.left{display:flex;flex-direction:column;gap:12px}
+
+select,input,button{font-size:14px;padding:8px;border-radius:8px;border:1px solid #e6eef3}
+label{display:block;font-size:13px;color:var(--muted)}
+button{background:var(--accent);color:#fff;border:none;cursor:pointer;padding:9px 12px;transition:transform .12s ease,box-shadow .12s}
+button:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(11,107,154,0.12)}
+
+.viewport{height:460px;border-radius:10px;position:relative;overflow:hidden;background:linear-gradient(#dff6ff,#b8e8ff)}
+.water{position:absolute;left:0;right:0;top:38px;bottom:0;overflow:hidden}
+.float{position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;left:50%;transform:translateX(-50%);box-shadow:0 4px 12px rgba(0,0,0,.09);transition:top .4s ease}
+.float::after{content:'';position:absolute;left:50%;transform:translateX(-50%);bottom:-6px;width:2px;height:22px;background:linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0));opacity:.45}
+
+.bubble{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);pointer-events:none}
+.hud{position:absolute;left:12px;top:12px;background:var(--glass);padding:8px;border-radius:8px;font-weight:600;color:#053e52}
+
+.controls{display:flex;flex-direction:column;gap:8px}
+.status{padding:8px;background:#f7f9fb;border-radius:8px}
+.powerbar{height:12px;background:#f1f5f8;border-radius:8px;overflow:hidden}
+.powerfill{height:100%;background:linear-gradient(90deg,#ffd166,#ff7b7b);width:0%;transition:width .18s ease}
+
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,12,24,.35);z-index:40}
+.card{background:#fff;padding:18px;border-radius:12px;min-width:320px;box-shadow:0 12px 40px rgba(2,30,50,.12)}
+.meter{height:14px;background:#e9f6f9;border-radius:8px;overflow:hidden}
+.meter > b{display:block;height:100%;background:linear-gradient(90deg,#67e8f9,#0ea5a3);width:0%;transition:width .12s linear}
+
+footer{padding:12px 16px;font-size:13px;color:#234;border-top:1px solid rgba(11,107,154,0.03)}
+
+.fish-item{display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;border:1px solid rgba(2,10,20,.03);margin-bottom:6px}
+.fish-swatch{width:44px;height:28px;border-radius:6px;box-shadow:inset 0 -6px 14px rgba(0,0,0,.06)}
+
+.rarity-common{border-left:4px solid #e0e0e0}
+.rarity-uncommon{border-left:4px solid #7fd3b6}
+.rarity-rare{border-left:4px solid #7fb6ff}
+.rarity-epic{border-left:4px solid #b98bff}
+.rarity-legend{border-left:4px solid #ffd166}
+
+/* small animations */
+@keyframes bobbing{0%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}100%{transform:translate(-50%,0)}}
+.float{animation:bobbing 2.8s ease-in-out infinite}
+
+@media (max-width:880px){
+  .main{grid-template-columns:1fr;}
+  .left{order:2}
+  .viewport{order:1;height:360px}
+}
+
+/* bubbles animation helper classes (JS uses inline transitions) */
+
+/* Additional refinements */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* Canvas / Three.js sizing: ensure the WebGL canvas fills the viewport panel */
+#viewport { position: relative; }
+#viewport canvas { display:block; width:100%; height:100%; position:absolute; inset:0; z-index:1 }
+
+/* Keep UI overlays above canvas */
+.panel, .hud, .modal, .card { z-index: 20 }
+
+.hud{backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(2,30,50,0.12)}
+
+/* Reusable button styles */
+.btn{display:inline-block;padding:10px 14px;border-radius:10px;border:none;background:var(--accent);color:#fff;font-weight:600;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(11,107,154,0.12)}
+.btn.secondary{background:#f1f5f8;color:var(--text);border:1px solid #e6eef3}
+
+/* Inventory improvements */
+#inventory{max-height:220px;overflow:auto;padding-right:6px}
+.fish-item{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;border:1px solid rgba(2,10,20,0.03);margin-bottom:8px;background:linear-gradient(180deg,#ffffff,#fbfeff)}
+.fish-swatch{width:48px;height:32px;border-radius:8px;box-shadow:inset 0 -8px 18px rgba(0,0,0,.06)}
+
+/* Modal tweaks */
+.modal{align-items:center;justify-content:center;padding:16px}
+.card{min-width:360px;max-width:94%;padding:18px;border-radius:12px}
+.card h3{margin:0 0 6px 0}
+
+/* Meter visual refinement */
+.meter{background:linear-gradient(180deg,#e9f6f9,#f3fbfd);border-radius:10px;box-shadow:inset 0 -6px 12px rgba(0,0,0,.03)}
+.meter > b{border-radius:10px}
+
+/* Accessibility and responsive */
+button:focus, select:focus, input:focus{outline:3px solid rgba(11,107,154,0.12)}
+@media (max-width:520px){
+  header h1{font-size:16px}
+  .main{padding:12px;gap:10px}
+  .viewport{height:320px}
+}
+
